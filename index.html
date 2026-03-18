@@ -30,7 +30,7 @@
         /* Hero Section & Pulled-in Poster */
         .hero {
             width: 100vw;
-            height: 100vh; 
+            height: 100dvh; /* upgraded to dvh for mobile stability */
             display: flex;
             justify-content: center;
             align-items: center;
@@ -43,7 +43,7 @@
 
         .poster-container {
             width: 92vw; 
-            max-width: calc(85vh * (16 / 9)); 
+            max-width: calc(85dvh * (16 / 9)); 
             aspect-ratio: 16 / 9;
             border-radius: clamp(16px, 2vw, 24px); 
             overflow: hidden;
@@ -62,9 +62,9 @@
         /* References Section Header */
         .section-header {
             width: 100%;
-            height: 100vh; 
+            height: 100dvh; 
             display: flex;
-            flex-direction: column; /* Stack title and arrow */
+            flex-direction: column;
             align-items: center;
             justify-content: center;
             scroll-snap-align: center; 
@@ -91,7 +91,7 @@
 
         /* Bouncing Down Arrow */
         .scroll-down-arrow {
-            margin-top: 4vh;
+            margin-top: 4dvh;
             color: var(--text-secondary);
             opacity: 0.6;
             animation: bounce 2s infinite cubic-bezier(0.45, 0, 0.55, 1);
@@ -115,7 +115,7 @@
         .reference-row {
             width: 92vw;
             max-width: 1200px;
-            height: 100vh; 
+            height: 100dvh; 
             margin: 0 auto;
             display: flex;
             align-items: center;
@@ -146,6 +146,7 @@
             flex-direction: column;
             gap: 1.5vw;
             max-width: 600px; 
+            transition: all 0.5s ease;
         }
 
         .ref-number {
@@ -188,7 +189,7 @@
 
         /* Image Content */
         .ref-image-wrapper {
-            height: clamp(300px, 60vh, 750px); 
+            height: clamp(300px, 60dvh, 750px); 
             aspect-ratio: 1 / 1.414; 
             border-radius: clamp(12px, 2vw, 20px);
             overflow: hidden;
@@ -228,9 +229,9 @@
             width: 56px;
             height: 56px;
             border-radius: 50%;
-            background: rgba(255, 255, 255, 0.4);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
             border: 1px solid rgba(255, 255, 255, 0.4);
             display: flex;
             align-items: center;
@@ -240,7 +241,6 @@
             z-index: 100;
             box-shadow: 0 8px 24px rgba(0,0,0,0.08);
             
-            /* Hidden state */
             opacity: 0;
             pointer-events: none;
             transform: translateY(20px) scale(0.9);
@@ -255,23 +255,58 @@
 
         .back-to-top:hover {
             transform: translateY(-4px) scale(1.05);
-            background: rgba(255, 255, 255, 0.7);
+            background: rgba(255, 255, 255, 0.8);
             box-shadow: 0 12px 32px rgba(0,0,0,0.12);
         }
 
-        /* Media query for mobile */
+        /* Liquid Glass Mobile Layout (Portrait) */
         @media (max-width: 768px) {
             .reference-row, .reference-row:nth-child(even) {
                 flex-direction: column;
                 justify-content: center;
-                text-align: center;
-                gap: 4vh;
-            }
-            .ref-text {
                 align-items: center;
+                position: relative;
+                gap: 0;
             }
+
             .ref-image-wrapper {
-                height: 45vh; 
+                height: 55dvh; 
+                width: auto;
+                max-width: 85vw;
+                position: absolute;
+                top: 8dvh; /* Sticks image closer to top */
+                z-index: 1;
+                box-shadow: 0 16px 40px rgba(0,0,0,0.12);
+            }
+
+            /* Transforms the text container into a floating frosted glass card */
+            .ref-text {
+                background: rgba(255, 255, 255, 0.75);
+                backdrop-filter: blur(24px);
+                -webkit-backdrop-filter: blur(24px);
+                border: 1px solid rgba(255, 255, 255, 0.6);
+                border-radius: 28px;
+                padding: 24px;
+                width: 90vw;
+                box-sizing: border-box;
+                z-index: 2;
+                margin-top: 45dvh; /* Overlaps the bottom of the image */
+                box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+                gap: 8px;
+            }
+
+            .ref-number {
+                font-size: 48px;
+                margin-bottom: 4px;
+                color: rgba(29, 29, 31, 0.2); 
+            }
+
+            .ref-title {
+                font-size: 22px;
+            }
+
+            .ref-content {
+                font-size: 15px;
             }
         }
     </style>
@@ -332,6 +367,84 @@
             </a>
         </div>
 
+        <div class="reference-row">
+            <div class="ref-text">
+                <div class="ref-number">04</div>
+                <h2 class="ref-title">Importance of Live Coral Habitat for Reef Fishes</h2>
+                <div class="ref-content">
+                    Coker, D.J., Wilson, S.K. & Pratchett, M.S. <em>Rev Fish Biol Fisheries</em> 24, 89–126 (2014). <a href="https://doi.org/10.1007/s11160-013-9319-5" target="_blank">10.1007/s11160-013-9319-5</a>
+                </div>
+            </div>
+            <a href="https://doi.org/10.1007/s11160-013-9319-5" target="_blank" class="ref-image-wrapper">
+                <img src="4.png" alt="Rev Fish Biol Fisheries Cover">
+            </a>
+        </div>
+
+        <div class="reference-row">
+            <div class="ref-text">
+                <div class="ref-number">05</div>
+                <h2 class="ref-title">The Value of the Reef</h2>
+                <div class="ref-content">
+                    <a href="https://www.barrierreef.org/value-of-the-reef" target="_blank">Great Barrier Reef Foundation</a>. Examining the economic, social, and environmental significance of the Great Barrier Reef ecosystem.
+                </div>
+            </div>
+            <a href="https://www.barrierreef.org/value-of-the-reef" target="_blank" class="ref-image-wrapper">
+                <img src="5.png" alt="Value of the Reef Document">
+            </a>
+        </div>
+
+        <div class="reference-row">
+            <div class="ref-text">
+                <div class="ref-number">06</div>
+                <h2 class="ref-title">Response of the GBR to Sea-Level & Environmental Changes</h2>
+                <div class="ref-content">
+                    Webster, J. M., et al. (2018). Examining the past 30,000 years. <em>Nature Geoscience</em>, 11(6), 426-432.
+                </div>
+            </div>
+            <a href="https://doi.org/10.1038/s41561-018-0127-3" target="_blank" class="ref-image-wrapper">
+                <img src="6.png" alt="Nature Geoscience Journal">
+            </a>
+        </div>
+
+        <div class="reference-row">
+            <div class="ref-text">
+                <div class="ref-number">07</div>
+                <h2 class="ref-title">Global Warming and Recurrent Mass Bleaching</h2>
+                <div class="ref-content">
+                    Hughes, T., Kerry, J., Álvarez-Noriega, M. et al. <em>Nature</em> 543, 373–377 (2017). <a href="https://doi.org/10.1038/nature21707" target="_blank">https://doi.org/10.1038/nature21707</a>
+                </div>
+            </div>
+            <a href="https://doi.org/10.1038/nature21707" target="_blank" class="ref-image-wrapper">
+                <img src="7.png" alt="Nature Journal">
+            </a>
+        </div>
+
+        <div class="reference-row">
+            <div class="ref-text">
+                <div class="ref-number">08</div>
+                <h2 class="ref-title">Large-Scale Interventions May Delay Decline</h2>
+                <div class="ref-content">
+                    Scott A. Condie et al. <em>R Soc Open Sci.</em> 1 April 2021; 8 (4): 201296. <a href="https://doi.org/10.1098/rsos.201296" target="_blank">https://doi.org/10.1098/rsos.201296</a>
+                </div>
+            </div>
+            <a href="https://doi.org/10.1098/rsos.201296" target="_blank" class="ref-image-wrapper">
+                <img src="8.png" alt="Royal Society Open Science">
+            </a>
+        </div>
+
+        <div class="reference-row">
+            <div class="ref-text">
+                <div class="ref-number">09</div>
+                <h2 class="ref-title">Global Energy System based on 100% Renewable Energy</h2>
+                <div class="ref-content">
+                    Ram, Manish et al. (2019). Power, Heat, Transport and Desalination Sectors. <a href="https://doi.org/10.13140/RG.2.2.30588.80004" target="_blank">10.13140/RG.2.2.30588.80004</a>.
+                </div>
+            </div>
+            <a href="https://doi.org/10.13140/RG.2.2.30588.80004" target="_blank" class="ref-image-wrapper">
+                <img src="9.png" alt="Renewable Energy Report">
+            </a>
+        </div>
+
     </main>
 
     <div class="back-to-top" id="backToTop" aria-label="Scroll back to poster">
@@ -343,7 +456,6 @@
     <script>
         document.addEventListener("DOMContentLoaded", () => {
             
-            // Intersection Observer for animations
             const observerOptions = {
                 root: null,
                 rootMargin: '0px',
@@ -362,14 +474,9 @@
             const elementsToAnimate = document.querySelectorAll('.reference-row, .section-header');
             elementsToAnimate.forEach(el => observer.observe(el));
 
-            // Elements for scroll logic
             const heroPoster = document.getElementById('hero-poster');
             const backToTopBtn = document.getElementById('backToTop');
             let ticking = false;
-            
-            // Calculate where the 2nd reference starts
-            // Hero (100vh) + Title (100vh) + Ref 01 (100vh) = 300vh
-            // So we trigger the button when scrolled past 2.5 times the viewport height
             
             window.addEventListener('scroll', () => {
                 if (!ticking) {
@@ -377,7 +484,6 @@
                         const scrolled = window.scrollY;
                         const vh = window.innerHeight; 
                         
-                        // 1. Parallax Poster Logic
                         if (scrolled < vh) {
                             const progress = scrolled / vh;
                             const yOffset = scrolled * 0.4; 
@@ -390,8 +496,6 @@
                             heroPoster.style.filter = `blur(${blurValue}px)`;
                         }
 
-                        // 2. Back to Top Button Logic
-                        // Show button when scrolled past ~2.5 screen heights (putting us at Ref 02)
                         if (scrolled > vh * 2.5) {
                             backToTopBtn.classList.add('visible');
                         } else {
@@ -404,9 +508,7 @@
                 }
             });
 
-            // Back to Top Click Event
             backToTopBtn.addEventListener('click', () => {
-                // Because CSS scroll-snapping is on, scrollTo 0 cleanly snaps you to the top
                 window.scrollTo({
                     top: 0,
                     behavior: 'smooth'
