@@ -12,6 +12,12 @@
             --text-secondary: #424245;
         }
 
+        /* Enable vertical scroll snapping on the document */
+        html {
+            scroll-snap-type: y mandatory;
+            scroll-behavior: smooth;
+        }
+
         body {
             margin: 0;
             padding: 0;
@@ -19,30 +25,31 @@
             background-color: var(--bg-color);
             color: var(--text-primary);
             -webkit-font-smoothing: antialiased;
-            overflow-x: hidden;
         }
 
         /* Hero Section & Pulled-in Poster */
         .hero {
             width: 100vw;
+            height: 100vh; 
             display: flex;
             justify-content: center;
             align-items: center;
-            padding: 4vw 0; /* Pulls the poster away from the top/bottom edges */
-            background-color: var(--bg-color); /* Fades into the blue background */
+            background-color: var(--bg-color);
             position: relative;
             overflow: hidden;
+            perspective: 1000px;
+            scroll-snap-align: start;
         }
 
         .poster-container {
-            width: 92vw; /* Scales with the device */
-            max-width: 1400px;
+            width: 92vw; 
+            max-width: calc(85vh * (16 / 9)); 
             aspect-ratio: 16 / 9;
-            border-radius: 24px; /* Soft Apple-style corners */
+            border-radius: clamp(16px, 2vw, 24px); 
             overflow: hidden;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.12);
             transform-origin: center center;
-            will-change: transform, opacity;
+            will-change: transform, opacity, filter;
         }
 
         .poster-container img {
@@ -52,68 +59,115 @@
             display: block;
         }
 
-        /* Reference Section */
+        /* References Section Header */
+        .section-header {
+            width: 100%;
+            height: 100vh; 
+            display: flex;
+            flex-direction: column; /* Stack title and arrow */
+            align-items: center;
+            justify-content: center;
+            scroll-snap-align: center; 
+            opacity: 0;
+            transform: translateY(60px) scale(0.95);
+            transition: opacity 1.2s cubic-bezier(0.22, 1, 0.36, 1), 
+                        transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .section-header.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .section-title {
+            font-size: clamp(48px, 8vw, 96px);
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            margin: 0;
+            background: linear-gradient(135deg, #1d1d1f 0%, #434345 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Bouncing Down Arrow */
+        .scroll-down-arrow {
+            margin-top: 4vh;
+            color: var(--text-secondary);
+            opacity: 0.6;
+            animation: bounce 2s infinite cubic-bezier(0.45, 0, 0.55, 1);
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(15px); }
+        }
+
+        /* Reference Section Container */
         .references-section {
-            width: 92vw;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 60px 0 120px;
+            width: 100%;
             display: flex;
             flex-direction: column;
-            gap: 10vw; /* Scales spacing with the window */
             position: relative;
             z-index: 10;
         }
 
-        /* Alternating Layout Row - Side by side always */
+        /* Alternating Layout Row */
         .reference-row {
+            width: 92vw;
+            max-width: 1200px;
+            height: 100vh; 
+            margin: 0 auto;
             display: flex;
             align-items: center;
+            justify-content: space-between;
             gap: 6vw;
+            scroll-snap-align: center; 
+            scroll-snap-stop: always; 
+            
             opacity: 0;
-            transform: translateY(80px);
-            transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+            transform: translateY(80px) scale(0.98); 
+            transition: opacity 1.4s cubic-bezier(0.22, 1, 0.36, 1), 
+                        transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
-        /* Even rows reverse the flex direction to alternate */
         .reference-row:nth-child(even) {
             flex-direction: row-reverse;
         }
 
-        /* Visible state applied via JS */
         .reference-row.visible {
             opacity: 1;
-            transform: translateY(0);
+            transform: translateY(0) scale(1);
         }
 
-        /* Text Content - Fluid Typography */
+        /* Text Content */
         .ref-text {
             flex: 1;
             display: flex;
             flex-direction: column;
             gap: 1.5vw;
+            max-width: 600px; 
         }
 
         .ref-number {
             font-size: clamp(40px, 8vw, 80px);
             font-weight: 700;
-            color: rgba(29, 29, 31, 0.15); 
+            color: rgba(29, 29, 31, 0.12); 
             line-height: 0.8;
             letter-spacing: -0.04em;
             margin-bottom: -1vw;
         }
 
         .ref-title {
-            font-size: clamp(18px, 3.5vw, 28px);
+            font-size: clamp(20px, 3.5vw, 32px);
             font-weight: 600;
-            line-height: 1.2;
-            letter-spacing: -0.01em;
+            line-height: 1.15;
+            letter-spacing: -0.02em;
             margin: 0;
         }
 
         .ref-content {
-            font-size: clamp(13px, 2vw, 18px);
-            line-height: 1.5;
+            font-size: clamp(14px, 2vw, 18px);
+            line-height: 1.6;
             color: var(--text-secondary);
             font-weight: 400;
             word-wrap: break-word;
@@ -123,33 +177,35 @@
             color: #1d1d1f;
             font-weight: 500;
             text-decoration: underline;
-            text-decoration-color: rgba(29, 29, 31, 0.3);
+            text-decoration-color: rgba(29, 29, 31, 0.2);
             text-underline-offset: 4px;
-            transition: text-decoration-color 0.2s ease;
+            transition: text-decoration-color 0.3s ease;
         }
 
         .ref-content a:hover {
             text-decoration-color: #1d1d1f;
         }
 
-        /* Image Content (A4 Ratio) */
+        /* Image Content */
         .ref-image-wrapper {
-            flex: 0 0 35%; /* Maintains width proportion regardless of screen size */
-            aspect-ratio: 1 / 1.414; /* Standard A4 paper ratio */
-            border-radius: clamp(8px, 2vw, 16px);
+            height: clamp(300px, 60vh, 750px); 
+            aspect-ratio: 1 / 1.414; 
+            border-radius: clamp(12px, 2vw, 20px);
             overflow: hidden;
-            box-shadow: 0 12px 30px rgba(0,0,0,0.08), 0 4px 10px rgba(0,0,0,0.04);
+            box-shadow: 0 12px 32px rgba(0,0,0,0.06), 0 4px 12px rgba(0,0,0,0.04);
             background-color: #fff;
-            transform: scale(1);
-            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.6s ease;
-            display: block; /* Required since it's now an anchor tag */
+            transform: scale(1) translateY(0);
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), 
+                        box-shadow 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+            display: block;
             text-decoration: none;
             cursor: pointer;
+            flex-shrink: 0; 
         }
 
         .ref-image-wrapper:hover {
-            transform: scale(1.03) translateY(-10px);
-            box-shadow: 0 24px 48px rgba(0,0,0,0.15), 0 8px 16px rgba(0,0,0,0.08);
+            transform: scale(1.04) translateY(-12px);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.15), 0 12px 24px rgba(0,0,0,0.08);
         }
 
         .ref-image-wrapper img {
@@ -157,16 +213,83 @@
             height: 100%;
             object-fit: cover;
             display: block;
+            transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .ref-image-wrapper:hover img {
+            transform: scale(1.05); 
+        }
+
+        /* Frosted Glass Back-to-Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: clamp(20px, 4vw, 40px);
+            right: clamp(20px, 4vw, 40px);
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-primary);
+            cursor: pointer;
+            z-index: 100;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+            
+            /* Hidden state */
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(20px) scale(0.9);
+            transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0) scale(1);
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-4px) scale(1.05);
+            background: rgba(255, 255, 255, 0.7);
+            box-shadow: 0 12px 32px rgba(0,0,0,0.12);
+        }
+
+        /* Media query for mobile */
+        @media (max-width: 768px) {
+            .reference-row, .reference-row:nth-child(even) {
+                flex-direction: column;
+                justify-content: center;
+                text-align: center;
+                gap: 4vh;
+            }
+            .ref-text {
+                align-items: center;
+            }
+            .ref-image-wrapper {
+                height: 45vh; 
+            }
         }
     </style>
 </head>
 <body>
 
-    <header class="hero">
+    <header class="hero" id="hero-section">
         <div class="poster-container" id="hero-poster">
             <img src="poster.png" alt="16:9 Poster Presentation">
         </div>
     </header>
+
+    <div class="section-header">
+        <h1 class="section-title">References</h1>
+        <svg class="scroll-down-arrow" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+    </div>
 
     <main class="references-section">
         
@@ -209,94 +332,22 @@
             </a>
         </div>
 
-        <div class="reference-row">
-            <div class="ref-text">
-                <div class="ref-number">04</div>
-                <h2 class="ref-title">Importance of Live Coral Habitat for Reef Fishes</h2>
-                <div class="ref-content">
-                    Coker, D.J., Wilson, S.K. & Pratchett, M.S. <em>Rev Fish Biol Fisheries</em> 24, 89–126 (2014). <a href="https://doi.org/10.1007/s11160-013-9319-5" target="_blank">10.1007/s11160-013-9319-5</a>
-                </div>
-            </div>
-            <a href="https://doi.org/10.1007/s11160-013-9319-5" target="_blank" class="ref-image-wrapper">
-                <img src="4.png" alt="Rev Fish Biol Fisheries Cover">
-            </a>
-        </div>
-
-        <div class="reference-row">
-            <div class="ref-text">
-                <div class="ref-number">05</div>
-                <h2 class="ref-title">The Value of the Reef</h2>
-                <div class="ref-content">
-                    <a href="https://www.barrierreef.org/value-of-the-reef" target="_blank">Great Barrier Reef Foundation</a>. Examining the economic, social, and environmental significance of the Great Barrier Reef ecosystem.
-                </div>
-            </div>
-            <a href="https://www.barrierreef.org/value-of-the-reef" target="_blank" class="ref-image-wrapper">
-                <img src="5.png" alt="Value of the Reef Document">
-            </a>
-        </div>
-
-        <div class="reference-row">
-            <div class="ref-text">
-                <div class="ref-number">06</div>
-                <h2 class="ref-title">Response of the GBR to Sea-Level & Environmental Changes</h2>
-                <div class="ref-content">
-                    Webster, J. M., et al. (2018). Examining the past 30,000 years. <em>Nature Geoscience</em>, 11(6), 426-432.
-                </div>
-            </div>
-            <a href="https://doi.org/10.1038/s41561-018-0127-3" target="_blank" class="ref-image-wrapper">
-                <img src="6.png" alt="Nature Geoscience Journal">
-            </a>
-        </div>
-
-        <div class="reference-row">
-            <div class="ref-text">
-                <div class="ref-number">07</div>
-                <h2 class="ref-title">Global Warming and Recurrent Mass Bleaching</h2>
-                <div class="ref-content">
-                    Hughes, T., Kerry, J., Álvarez-Noriega, M. et al. <em>Nature</em> 543, 373–377 (2017). <a href="https://doi.org/10.1038/nature21707" target="_blank">https://doi.org/10.1038/nature21707</a>
-                </div>
-            </div>
-            <a href="https://doi.org/10.1038/nature21707" target="_blank" class="ref-image-wrapper">
-                <img src="7.png" alt="Nature Journal">
-            </a>
-        </div>
-
-        <div class="reference-row">
-            <div class="ref-text">
-                <div class="ref-number">08</div>
-                <h2 class="ref-title">Large-Scale Interventions May Delay Decline</h2>
-                <div class="ref-content">
-                    Scott A. Condie et al. <em>R Soc Open Sci.</em> 1 April 2021; 8 (4): 201296. <a href="https://doi.org/10.1098/rsos.201296" target="_blank">https://doi.org/10.1098/rsos.201296</a>
-                </div>
-            </div>
-            <a href="https://doi.org/10.1098/rsos.201296" target="_blank" class="ref-image-wrapper">
-                <img src="8.png" alt="Royal Society Open Science">
-            </a>
-        </div>
-
-        <div class="reference-row">
-            <div class="ref-text">
-                <div class="ref-number">09</div>
-                <h2 class="ref-title">Global Energy System based on 100% Renewable Energy</h2>
-                <div class="ref-content">
-                    Ram, Manish et al. (2019). Power, Heat, Transport and Desalination Sectors. <a href="https://doi.org/10.13140/RG.2.2.30588.80004" target="_blank">10.13140/RG.2.2.30588.80004</a>.
-                </div>
-            </div>
-            <a href="https://doi.org/10.13140/RG.2.2.30588.80004" target="_blank" class="ref-image-wrapper">
-                <img src="9.png" alt="Renewable Energy Report">
-            </a>
-        </div>
-
     </main>
+
+    <div class="back-to-top" id="backToTop" aria-label="Scroll back to poster">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="18 15 12 9 6 15"></polyline>
+        </svg>
+    </div>
 
     <script>
         document.addEventListener("DOMContentLoaded", () => {
             
-            // Intersection Observer for alternating row animations
+            // Intersection Observer for animations
             const observerOptions = {
                 root: null,
                 rootMargin: '0px',
-                threshold: 0.15 
+                threshold: 0.4 
             };
 
             const observer = new IntersectionObserver((entries, observer) => {
@@ -308,27 +359,58 @@
                 });
             }, observerOptions);
 
-            const rows = document.querySelectorAll('.reference-row');
-            rows.forEach(row => {
-                observer.observe(row);
-            });
+            const elementsToAnimate = document.querySelectorAll('.reference-row, .section-header');
+            elementsToAnimate.forEach(el => observer.observe(el));
 
-            // Apple-style Scroll Parallax for Hero Poster (Zoom & Fade to background color)
+            // Elements for scroll logic
             const heroPoster = document.getElementById('hero-poster');
+            const backToTopBtn = document.getElementById('backToTop');
+            let ticking = false;
+            
+            // Calculate where the 2nd reference starts
+            // Hero (100vh) + Title (100vh) + Ref 01 (100vh) = 300vh
+            // So we trigger the button when scrolled past 2.5 times the viewport height
             
             window.addEventListener('scroll', () => {
-                const scrolled = window.scrollY;
-                const heroHeight = document.querySelector('.hero').offsetHeight;
-                
-                // Only animate if the hero is somewhat in view
-                if (scrolled < heroHeight) {
-                    // Zoom slightly in as it fades out
-                    const scaleValue = 1 + (scrolled * 0.0004); 
-                    const opacityValue = 1 - (scrolled / (heroHeight * 0.75)); 
-                    
-                    heroPoster.style.transform = `scale(${scaleValue})`;
-                    heroPoster.style.opacity = Math.max(0, opacityValue); 
+                if (!ticking) {
+                    window.requestAnimationFrame(() => {
+                        const scrolled = window.scrollY;
+                        const vh = window.innerHeight; 
+                        
+                        // 1. Parallax Poster Logic
+                        if (scrolled < vh) {
+                            const progress = scrolled / vh;
+                            const yOffset = scrolled * 0.4; 
+                            const scaleValue = 1 - (progress * 0.08); 
+                            const opacityValue = 1 - (progress * 1.5); 
+                            const blurValue = progress * 12; 
+                            
+                            heroPoster.style.transform = `translateY(${yOffset}px) scale(${scaleValue})`;
+                            heroPoster.style.opacity = Math.max(0, opacityValue); 
+                            heroPoster.style.filter = `blur(${blurValue}px)`;
+                        }
+
+                        // 2. Back to Top Button Logic
+                        // Show button when scrolled past ~2.5 screen heights (putting us at Ref 02)
+                        if (scrolled > vh * 2.5) {
+                            backToTopBtn.classList.add('visible');
+                        } else {
+                            backToTopBtn.classList.remove('visible');
+                        }
+                        
+                        ticking = false;
+                    });
+                    ticking = true;
                 }
+            });
+
+            // Back to Top Click Event
+            backToTopBtn.addEventListener('click', () => {
+                // Because CSS scroll-snapping is on, scrollTo 0 cleanly snaps you to the top
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
             });
         });
     </script>
