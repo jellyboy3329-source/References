@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reference Cascade</title>
+    <style>
+        /* Apple-style base reset and typography */
+        :root {
+            --bg-color: #b9edfb;
+            --text-primary: #1d1d1f;
+            --text-secondary: #424245;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* Hero Section & Pulled-in Poster */
+        .hero {
+            width: 100vw;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 4vw 0; /* Pulls the poster away from the top/bottom edges */
+            background-color: var(--bg-color); /* Fades into the blue background */
+            position: relative;
+            overflow: hidden;
+        }
+
+        .poster-container {
+            width: 92vw; /* Scales with the device */
+            max-width: 1400px;
+            aspect-ratio: 16 / 9;
+            border-radius: 24px; /* Soft Apple-style corners */
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            transform-origin: center center;
+            will-change: transform, opacity;
+        }
+
+        .poster-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Reference Section */
+        .references-section {
+            width: 92vw;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 0 120px;
+            display: flex;
+            flex-direction: column;
+            gap: 10vw; /* Scales spacing with the window */
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Alternating Layout Row - Side by side always */
+        .reference-row {
+            display: flex;
+            align-items: center;
+            gap: 6vw;
+            opacity: 0;
+            transform: translateY(80px);
+            transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Even rows reverse the flex direction to alternate */
+        .reference-row:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        /* Visible state applied via JS */
+        .reference-row.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Text Content - Fluid Typography */
+        .ref-text {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5vw;
+        }
+
+        .ref-number {
+            font-size: clamp(40px, 8vw, 80px);
+            font-weight: 700;
+            color: rgba(29, 29, 31, 0.15); 
+            line-height: 0.8;
+            letter-spacing: -0.04em;
+            margin-bottom: -1vw;
+        }
+
+        .ref-title {
+            font-size: clamp(18px, 3.5vw, 28px);
+            font-weight: 600;
+            line-height: 1.2;
+            letter-spacing: -0.01em;
+            margin: 0;
+        }
+
+        .ref-content {
+            font-size: clamp(13px, 2vw, 18px);
+            line-height: 1.5;
+            color: var(--text-secondary);
+            font-weight: 400;
+            word-wrap: break-word;
+        }
+
+        .ref-content a {
+            color: #1d1d1f;
+            font-weight: 500;
+            text-decoration: underline;
+            text-decoration-color: rgba(29, 29, 31, 0.3);
+            text-underline-offset: 4px;
+            transition: text-decoration-color 0.2s ease;
+        }
+
+        .ref-content a:hover {
+            text-decoration-color: #1d1d1f;
+        }
+
+        /* Image Content (A4 Ratio) */
+        .ref-image-wrapper {
+            flex: 0 0 35%; /* Maintains width proportion regardless of screen size */
+            aspect-ratio: 1 / 1.414; /* Standard A4 paper ratio */
+            border-radius: clamp(8px, 2vw, 16px);
+            overflow: hidden;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.08), 0 4px 10px rgba(0,0,0,0.04);
+            background-color: #fff;
+            transform: scale(1);
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.6s ease;
+            display: block; /* Required since it's now an anchor tag */
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .ref-image-wrapper:hover {
+            transform: scale(1.03) translateY(-10px);
+            box-shadow: 0 24px 48px rgba(0,0,0,0.15), 0 8px 16px rgba(0,0,0,0.08);
+        }
+
+        .ref-image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <div class="poster-container" id="hero-poster">
+            <img src="poster.png" alt="16:9 Poster Presentation">
+        </div>
+    </header>
+
+    <main class="references-section">
+        
+        <div class="reference-row">
+            <div class="ref-text">
+                <div class="ref-number">01</div>
+                <h2 class="ref-title">What is Coral Bleaching?</h2>
+                <div class="ref-content">
+                    <a href="https://www.aims.gov.au/research-topics/environmental-issues/coral-bleaching/what-coral-bleaching" target="_blank">AIMS Research Summary</a>. A quick overview of the environmental issues and impacts brought on by heat stress on coral reefs.
+                </div>
+            </div>
+            <a href="https://www.aims.gov.au/research-topics/environmental-issues/coral-bleaching/what-coral-bleaching" target="_blank" class="ref-image-wrapper">
+                <img src="1.png" alt="AIMS Paper">
+            </a>
+        </div>
+
+        <div class="reference-row">
+            <div class="ref-text">
+                <div class="ref-number">02</div>
+                <h2 class="ref-title">Cumulative Impacts Across Australia’s Great Barrier Reef</h2>
+                <div class="ref-content">
+                    Bozec, Y.-M. et al. (2022). A mechanistic evaluation. <em>Ecological Monographs</em> 92(1):e01494. <a href="https://doi.org/10.1002/ecm.1494" target="_blank">10.1002/ecm.1494</a>
+                </div>
+            </div>
+            <a href="https://doi.org/10.1002/ecm.1494" target="_blank" class="ref-image-wrapper">
+                <img src="2.png" alt="Ecological Monographs Journal">
+            </a>
+        </div>
+
+        <div class="reference-row">
+            <div class="ref-text">
+                <div class="ref-number">03</div>
+                <h2 class="ref-title">Coral Reef Calculus: Nature’s Equation for Pollution Control</h2>
+                <div class="ref-content">
+                    Alevizos V, Yue Z, Edralin S, et al. <em>Water.</em> 2025; 17(8):1210. <a href="https://doi.org/10.3390/w17081210" target="_blank">https://doi.org/10.3390/w17081210</a>
+                </div>
+            </div>
+            <a href="https://doi.org/10.3390/w17081210" target="_blank" class="ref-image-wrapper">
+                <img src="3.png" alt="Water Journal Cover">
+            </a>
+        </div>
+
+        <div class="reference-row">
+            <div class="ref-text">
+                <div class="ref-number">04</div>
+                <h2 class="ref-title">Importance of Live Coral Habitat for Reef Fishes</h2>
+                <div class="ref-content">
+                    Coker, D.J., Wilson, S.K. & Pratchett, M.S. <em>Rev Fish Biol Fisheries</em> 24, 89–126 (2014). <a href="https://doi.org/10.1007/s11160-013-9319-5" target="_blank">10.1007/s11160-013-9319-5</a>
+                </div>
+            </div>
+            <a href="https://doi.org/10.1007/s11160-013-9319-5" target="_blank" class="ref-image-wrapper">
+                <img src="4.png" alt="Rev Fish Biol Fisheries Cover">
+            </a>
+        </div>
+
+        <div class="reference-row">
+            <div class="ref-text">
+                <div class="ref-number">05</div>
+                <h2 class="ref-title">The Value of the Reef</h2>
+                <div class="ref-content">
+                    <a href="https://www.barrierreef.org/value-of-the-reef" target="_blank">Great Barrier Reef Foundation</a>. Examining the economic, social, and environmental significance of the Great Barrier Reef ecosystem.
+                </div>
+            </div>
+            <a href="https://www.barrierreef.org/value-of-the-reef" target="_blank" class="ref-image-wrapper">
+                <img src="5.png" alt="Value of the Reef Document">
+            </a>
+        </div>
+
+        <div class="reference-row">
+            <div class="ref-text">
+                <div class="ref-number">06</div>
+                <h2 class="ref-title">Response of the GBR to Sea-Level & Environmental Changes</h2>
+                <div class="ref-content">
+                    Webster, J. M., et al. (2018). Examining the past 30,000 years. <em>Nature Geoscience</em>, 11(6), 426-432.
+                </div>
+            </div>
+            <a href="https://doi.org/10.1038/s41561-018-0127-3" target="_blank" class="ref-image-wrapper">
+                <img src="6.png" alt="Nature Geoscience Journal">
+            </a>
+        </div>
+
+        <div class="reference-row">
+            <div class="ref-text">
+                <div class="ref-number">07</div>
+                <h2 class="ref-title">Global Warming and Recurrent Mass Bleaching</h2>
+                <div class="ref-content">
+                    Hughes, T., Kerry, J., Álvarez-Noriega, M. et al. <em>Nature</em> 543, 373–377 (2017). <a href="https://doi.org/10.1038/nature21707" target="_blank">https://doi.org/10.1038/nature21707</a>
+                </div>
+            </div>
+            <a href="https://doi.org/10.1038/nature21707" target="_blank" class="ref-image-wrapper">
+                <img src="7.png" alt="Nature Journal">
+            </a>
+        </div>
+
+        <div class="reference-row">
+            <div class="ref-text">
+                <div class="ref-number">08</div>
+                <h2 class="ref-title">Large-Scale Interventions May Delay Decline</h2>
+                <div class="ref-content">
+                    Scott A. Condie et al. <em>R Soc Open Sci.</em> 1 April 2021; 8 (4): 201296. <a href="https://doi.org/10.1098/rsos.201296" target="_blank">https://doi.org/10.1098/rsos.201296</a>
+                </div>
+            </div>
+            <a href="https://doi.org/10.1098/rsos.201296" target="_blank" class="ref-image-wrapper">
+                <img src="8.png" alt="Royal Society Open Science">
+            </a>
+        </div>
+
+        <div class="reference-row">
+            <div class="ref-text">
+                <div class="ref-number">09</div>
+                <h2 class="ref-title">Global Energy System based on 100% Renewable Energy</h2>
+                <div class="ref-content">
+                    Ram, Manish et al. (2019). Power, Heat, Transport and Desalination Sectors. <a href="https://doi.org/10.13140/RG.2.2.30588.80004" target="_blank">10.13140/RG.2.2.30588.80004</a>.
+                </div>
+            </div>
+            <a href="https://doi.org/10.13140/RG.2.2.30588.80004" target="_blank" class="ref-image-wrapper">
+                <img src="9.png" alt="Renewable Energy Report">
+            </a>
+        </div>
+
+    </main>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            
+            // Intersection Observer for alternating row animations
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15 
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            const rows = document.querySelectorAll('.reference-row');
+            rows.forEach(row => {
+                observer.observe(row);
+            });
+
+            // Apple-style Scroll Parallax for Hero Poster (Zoom & Fade to background color)
+            const heroPoster = document.getElementById('hero-poster');
+            
+            window.addEventListener('scroll', () => {
+                const scrolled = window.scrollY;
+                const heroHeight = document.querySelector('.hero').offsetHeight;
+                
+                // Only animate if the hero is somewhat in view
+                if (scrolled < heroHeight) {
+                    // Zoom slightly in as it fades out
+                    const scaleValue = 1 + (scrolled * 0.0004); 
+                    const opacityValue = 1 - (scrolled / (heroHeight * 0.75)); 
+                    
+                    heroPoster.style.transform = `scale(${scaleValue})`;
+                    heroPoster.style.opacity = Math.max(0, opacityValue); 
+                }
+            });
+        });
+    </script>
+</body>
+</html>
